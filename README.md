@@ -3,6 +3,42 @@
 This is a ReScript grammar for the
 [lezer](https://lezer.codemirror.net/) parser system.
 
+## Exercism's fork
+
+This branch is Exercism's fork of [tsnobip/rescript-lezer](https://github.com/tsnobip/rescript-lezer), by tsnobip.
+It is published as `@exercism/codemirror-lang-rescript` and powers ReScript in the editor on [exercism.org](https://exercism.org).
+Upstream's `main` stays as it is, and our work is on the `exercism` branch.
+
+The package keeps upstream's `parser` export and adds CodeMirror 6 support:
+
+```js
+import {rescript} from "@exercism/codemirror-lang-rescript"
+
+new EditorView({extensions: [basicSetup, rescript()], parent: document.body})
+```
+
+`rescript()` gives highlighting, indentation, folding and completion. Completion offers:
+
+- keywords, global functions such as `ignore`, the standard library's module names, and constructors such as `Some` and `Ok`.
+- snippets for `let`, functions, `switch`, `if` and `if`/`else`, record and variant types, `module`, `for`, `while` and `try`.
+- the functions in each standard library module after its name and a dot, as in `Array.`, `String.`, `List.`, `Option.`, `Int.` and `Belt.Map.Int.`. Each one shows its type. After `open Belt`, `Array.` offers Belt.Array's functions too.
+- the names defined in the file (bindings, parameters, pattern variables, types, constructors and modules), where they are in scope. After a module defined in the file and a dot, it offers that module's names.
+- built-in and file-defined types inside a type annotation.
+
+`src/builtins.js` lists the standard library's functions. `scripts/generate-builtins.mjs` writes it from the interface files in the `@rescript/runtime` package. To update it, install that package without saving it, then run:
+
+```bash
+npm install --no-save @rescript/runtime@12
+npm run build
+npm run builtins -- node_modules/@rescript/runtime/lib/ocaml
+```
+
+The fork also changes the grammar so that it reads all of Exercism's ReScript solutions:
+
+- `%` between two expressions is the remainder operator, as in ReScript 12.
+- Value signatures such as `let keep: array<int> => array<int>` can appear at the top level. Exercism's editor uses one language for both `.res` and `.resi` files.
+- In `list{first, ...rest}`, `rest` is a binding.
+
 The `top` option can be set to `"SingleExpression"` to parse an expression instead of a
 full program.
 
@@ -24,6 +60,7 @@ cd ../..
 ### Quick run
 
 ```bash
+npm install --no-save @rescript/runtime@12
 npm run build
 npm run audit:grammar
 ```

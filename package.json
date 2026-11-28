@@ -1,7 +1,7 @@
 {
-  "name": "@tsnobip/rescript-lezer",
+  "name": "@exercism/codemirror-lang-rescript",
   "version": "0.9.0",
-  "description": "lezer-based ReScript grammar",
+  "description": "ReScript language support for CodeMirror, with a Lezer grammar and autocompletion",
   "main": "dist/index.cjs",
   "type": "module",
   "exports": {
@@ -14,18 +14,22 @@
   "license": "MIT",
   "devDependencies": {
     "@lezer/generator": "^1.8.1",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "codemirror": "^6.0.1",
     "mocha": "^12.0.3",
-    "rollup": "^4.64.0",
-    "@rollup/plugin-node-resolve": "^16.0.3"
+    "rollup": "^4.64.0"
   },
   "dependencies": {
-    "@lezer/lr": "^1.4.10",
+    "@codemirror/autocomplete": "^6.16.0",
+    "@codemirror/language": "^6.10.1",
+    "@codemirror/state": "^6.4.1",
     "@lezer/common": "^1.5.3",
-    "@lezer/highlight": "^1.2.5"
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/lr": "^1.4.10"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tsnobip/rescript-lezer.git"
+    "url": "git+https://github.com/exercism/rescript-lezer.git"
   },
   "scripts": {
     "build": "lezer-generator src/rescript.grammar -o src/parser && rollup -c",
@@ -34,6 +38,13 @@
     "test": "mocha test/test-*.js",
     "test:corpus": "npm run build && node scripts/audit-grammar.mjs --mode all --fail-on-regression --fail-on-crash",
     "audit:grammar": "npm run build && node scripts/audit-grammar.mjs --mode all",
-    "audit:grammar:strict": "npm run build && node scripts/audit-grammar.mjs --mode all --fail-on-mismatch --fail-on-crash"
-  }
+    "audit:grammar:strict": "npm run build && node scripts/audit-grammar.mjs --mode all --fail-on-mismatch --fail-on-crash",
+    "builtins": "node scripts/generate-builtins.mjs"
+  },
+  "keywords": [
+    "lezer",
+    "codemirror",
+    "rescript",
+    "exercism"
+  ]
 }
