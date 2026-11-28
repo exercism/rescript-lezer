@@ -22,3 +22,11 @@ let keep: array<int> => int
 ==>
 
 Script(ValueSpec(let,VariableDefinition,":",FunctionType(TypeApplication(TypeName,TypeAngleLeftNode(CompareOp),TypeName,TypeAngleRightNode(CompareOp)),FunctionArrow("=>"),TypeName)))
+
+# list spread binds a name
+
+switch xs { | list{first, ...rest} => rest | ...t as v => v }
+
+==>
+
+Script(SwitchExpression(switch,VariableName,"{",SwitchCase("|",Pattern(PatternPrimary(ListPattern(list,"{",Pattern(PatternPrimary(VariableName)),",",ListSpreadPattern(SpreadOperator,VariableName),"}"))),"=>",VariableName),SwitchCase("|",Pattern(PatternPrimary(VariantSpreadPattern(SpreadOperator,TypeName)),PatternAlias(as,VariableName)),"=>",VariableName),"}"))

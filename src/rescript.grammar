@@ -380,7 +380,7 @@ PatternPrimary {
 }
 
 VariantSpreadPattern {
-  SpreadOperator (TypeName | TypePath | TypeApplication)
+  SpreadOperator ~listSpread (TypeName ~listSpread | TypePath | TypeApplication)
 }
 
 SignedPattern { (ArithOp<"-"> | ArithOp<"-."> | ArithOp<"+"> | ArithOp<"+.">) Number }
@@ -400,8 +400,12 @@ ArrayPattern {
 }
 
 ListPattern {
-  softkw<"list"> "{" commaSep<Pattern> "}"
+  softkw<"list"> "{" commaSep<listPatternItem> "}"
 }
+
+// In `list{first, ...rest}`, the spread binds the rest of the list to a name.
+listPatternItem { Pattern | ListSpreadPattern }
+ListSpreadPattern[@dynamicPrecedence=1] { SpreadOperator ~listSpread VariableName ~listSpread }
 
 TuplePattern {
   "(" Pattern ~parameter "," commaSep1<Pattern> ")"
