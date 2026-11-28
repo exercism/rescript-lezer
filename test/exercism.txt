@@ -1,0 +1,24 @@
+# remainder operator
+
+let isLeap = year => year % 4 == 0
+
+==>
+
+Script(LetBinding(let,LetValueBinding(VariableDefinition,"=",ArrowFunction(SingleParam(VariableName),"=>",BinaryExpression(BinaryExpression(VariableName,ArithOp,Number),CompareOp,Number)))))
+
+# extension at the start of a line after a binding
+
+let a = 1
+%raw("x")
+
+==>
+
+Script(LetBinding(let,LetValueBinding(VariableDefinition,"=",Number)),ExtensionExpression("%",AttributeIdentifier,AttributeArguments("(",String,")")))
+
+# value signature at the top level, as in a .resi file
+
+let keep: array<int> => int
+
+==>
+
+Script(ValueSpec(let,VariableDefinition,":",FunctionType(TypeApplication(TypeName,TypeAngleLeftNode(CompareOp),TypeName,TypeAngleRightNode(CompareOp)),FunctionArrow("=>"),TypeName)))

@@ -33,6 +33,7 @@ import {
   TernaryColon,
   ModuleUnpackColon,
   AttributeArgsOpen,
+  RemainderOp,
 } from "./parser.terms.js";
 
 const space = [
@@ -118,6 +119,16 @@ export const unit = new ExternalTokenizer((input, stack) => {
     input.advance(2);
     input.acceptToken(UnitToken);
   }
+}, { contextual: true });
+
+// ReScript 12 reads `%` between two expressions as the remainder operator,
+// as in `year % 4`. At the start of a line, `%name` starts an extension
+// such as `%raw(...)`, so it isn't read as an operator there.
+export const remainder = new ExternalTokenizer((input, stack) => {
+  if (input.next != 37 || input.peek(1) == 37 || !stack.canShift(RemainderOp)) return;
+  if ((stack.context & newlineContext) && identifierChar(input.peek(1), true)) return;
+  input.advance();
+  input.acceptToken(RemainderOp);
 }, { contextual: true });
 
 export const regexp = new ExternalTokenizer((input, stack) => {

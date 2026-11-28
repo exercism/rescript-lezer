@@ -46,6 +46,7 @@ statement[@isGroup=Statement] {
   IncludeStatement |
   ExternalDeclaration |
   ExceptionDeclaration |
+  ValueSpec |
   expression ~jsxAttribute
 }
 
@@ -520,7 +521,7 @@ expression {
     expression !assign "=" expression |
     expression !assign ":=" expression |
     expression !assign "#=" expression |
-    expression !times (ArithOp<"**"> | ArithOp<"*"> | DivisionOp | ArithOp<"*."> | softkw<"mod">) expression |
+    expression !times (ArithOp<"**"> | ArithOp<"*"> | DivisionOp | ArithOp<"*."> | RemainderOp | softkw<"mod">) expression |
     expression !plus (ArithOp<"+"> | ArithOp<"-"> | ArithOp<"+."> | ArithOp<"-.">) expression |
     expression !shift ShiftOp expression |
     expression !bitand BitAndOp expression |
@@ -935,6 +936,7 @@ LabelName { identifier | exoticIdentifier }
 @external tokens attributeArgs from "./tokens" { AttributeArgsOpen[@name="("] }
 @external tokens postfix from "./tokens" { IndexOpen[@name="["] }
 @external tokens unit from "./tokens" { UnitToken }
+@external tokens remainder from "./tokens" { RemainderOp[@name=ArithOp] }
 @external tokens typeAngle from "./tokens" { TypeAngleLeftToken[@name=CompareOp], TypeAngleRightToken[@name=CompareOp] }
 @external tokens jsxTag from "./tokens" { JSXIdentifier, JSXEndTag }
 @external tokens jsx from "./tokens" { JSXStartTag, JSXStartCloseTag, LessThan[@name=CompareOp] }
