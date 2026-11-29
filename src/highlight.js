@@ -107,7 +107,6 @@ export const rescriptHighlight = styleTags({
   VariableDefinition: t.definition(t.variableName),
   exoticIdentifier: t.variableName,
   TypeName: t.typeName,
-  "TypeBinding/TypeName": t.definition(t.typeName),
 
   Number: t.number,
   String: t.string,
