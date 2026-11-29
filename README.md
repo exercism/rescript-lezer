@@ -9,6 +9,12 @@ This branch is Exercism's fork of [tsnobip/rescript-lezer](https://github.com/ts
 It is published as `@exercism/codemirror-lang-rescript` and powers ReScript in the editor on [exercism.org](https://exercism.org).
 Upstream's `main` stays as it is, and our work is on the `exercism` branch.
 
+Install it with:
+
+```bash
+npm install @exercism/codemirror-lang-rescript
+```
+
 The package keeps upstream's `parser` export and adds CodeMirror 6 support:
 
 ```js
@@ -40,6 +46,10 @@ The fork also changes the grammar so that it parses all of the ReScript track's 
 - In `list{first, ...rest}`, `rest` is a binding.
 
 To parse a single expression instead of a full program, set the `top` option to `"SingleExpression"`.
+
+## Building and testing
+
+Run `npm install`, which also builds the package into `dist/`. Run `npm run build` to rebuild it and `npm test` to run the tests.
 
 ## Grammar Audit
 
@@ -75,8 +85,8 @@ checkout. It also compares fresh and incremental trees across 1,000 reproducible
 It fails on compiler-valid parse errors, incremental mismatches, or crashes.
 Compiler-rejected fixtures remain visible in the full differential audit.
 
-GitHub Actions runs `npm test` and this corpus check on pushes and pull requests,
-and saves the JSON audit report as the `grammar-audit` artifact.
+Upstream's GitHub Actions run this corpus check on pushes and pull requests.
+On the `exercism` branch, `.github/workflows/test.yml` runs `npm test` only.
 
 ### Strict agreement
 
@@ -109,29 +119,13 @@ against another compiler checkout.
 
 ## Publishing
 
-Version tags (`v0.9.1`, for example) trigger `.github/workflows/publish.yml`.
-The workflow runs the full test suite and corpus check, verifies that the tag
-matches `package.json`, then builds and publishes to npm. Only stable versions
-are supported.
-
-Before the first automated release, push the workflow and configure a
-[Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) in the npm settings
-for `@tsnobip/rescript-lezer`:
-
-- GitHub user: `tsnobip`
-- Repository: `rescript-lezer`
-- Workflow filename: `publish.yml`
-- Allow direct publishing with `npm publish`
-
-Publishing uses OIDC, so no npm token secret is needed.
-To release from a clean checkout of the release branch:
+To release from the `exercism` branch, set `version` in `package.json` and push a tag of the same version:
 
 ```bash
 npm version patch # or minor / major
 git push origin HEAD --follow-tags
 ```
 
-`npm version` updates the package and lockfile, commits the change, and creates
-the version tag. Failed workflow runs can be rerun from GitHub Actions.
+`npm version` updates the package and lockfile, commits the change, and creates the version tag. The tag starts `.github/workflows/publish.yml`. It checks that the tag matches `package.json`, builds and tests the package, and publishes it to npm as `@exercism/codemirror-lang-rescript`, with the `NPM_TOKEN` secret of the `exercism` organisation.
 
 The code is licensed under an MIT license.

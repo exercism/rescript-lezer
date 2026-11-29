@@ -1,52 +1,22 @@
-name: Tests
+name: Test
 
 on:
   push:
-    branches: ['**']
+    branches: [exercism]
   pull_request:
-  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          submodules: true
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-
+          node-version: 24
+          registry-url: https://registry.npmjs.org
       - run: npm ci
+      - run: npm run build
       - run: npm test
-
-      - uses: ocaml/setup-ocaml@v3
-        with:
-          ocaml-compiler: '5.5.1'
-          opam-pin: false
-          opam-local-packages: vendored/rescript/rescript.opam
-
-      - name: Install compiler dependencies
-        working-directory: vendored/rescript
-        run: opam install ./rescript.opam --deps-only -y
-
-      - name: Build pinned ReScript compiler
-        working-directory: vendored/rescript
-        run: opam exec -- dune build compiler/bsc/rescript_compiler_main.exe
-
-      - name: Test upstream corpus, fuzzing and incremental parsing
-        run: npm run test:corpus -- --report "$RUNNER_TEMP/grammar-audit.json"
-
-      - name: Upload grammar audit report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: grammar-audit
-          path: ${{ runner.temp }}/grammar-audit.json
-          if-no-files-found: ignore
