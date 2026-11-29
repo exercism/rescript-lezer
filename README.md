@@ -86,7 +86,7 @@ It fails on compiler-valid parse errors, incremental mismatches, or crashes.
 Compiler-rejected fixtures remain visible in the full differential audit.
 
 Upstream's GitHub Actions run this corpus check on pushes and pull requests.
-On the `exercism` branch, `.github/workflows/test.yml` runs `npm test` only.
+On the `exercism` branch, `.github/workflows/test.yml` runs only `npm test`.
 
 ### Strict agreement
 
@@ -126,6 +126,6 @@ npm version patch # or minor / major
 git push origin HEAD --follow-tags
 ```
 
-`npm version` updates the package and lockfile, commits the change, and creates the version tag. The tag starts `.github/workflows/publish.yml`. It checks that the tag matches `package.json`, builds and tests the package, and publishes it to npm as `@exercism/codemirror-lang-rescript`, with the `NPM_TOKEN` secret of the `exercism` organisation.
+`npm version` updates the package and lockfile, commits the change, and creates the version tag. The tag starts `.github/workflows/publish.yml`. The workflow checks that the tag matches `package.json`, builds and tests the package, and publishes it to npm as `@exercism/codemirror-lang-rescript`, using the `exercism` organisation's `NPM_TOKEN` secret.
 
 The code is licensed under an MIT license.
