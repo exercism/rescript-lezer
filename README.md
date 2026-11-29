@@ -1,28 +1,14 @@
 # rescript-lezer
 
-This is a ReScript grammar for the
-[lezer](https://lezer.codemirror.net/) parser system.
-
 ## Exercism's fork
 
-This branch is Exercism's fork of [tsnobip/rescript-lezer](https://github.com/tsnobip/rescript-lezer), by tsnobip.
-It is published as `@exercism/codemirror-lang-rescript` and powers ReScript in the editor on [exercism.org](https://exercism.org).
-Upstream's `main` stays as it is, and our work is on the `exercism` branch.
+This is Exercism's fork of [tsnobip/rescript-lezer](https://github.com/tsnobip/rescript-lezer), by tsnobip.
+Exercism uses it in the ReScript editor on [exercism.org](https://exercism.org).
+It is published on npm as `@exercism/codemirror-lang-rescript`.
+Our changes are on the `exercism` branch, and the `main` branch follows upstream.
+Below this section, the README is upstream's.
 
-Install it with:
-
-```bash
-npm install @exercism/codemirror-lang-rescript
-```
-
-The package keeps upstream's `parser` export and adds CodeMirror 6 support:
-
-```js
-import {rescript} from "@exercism/codemirror-lang-rescript"
-
-new EditorView({extensions: [basicSetup, rescript()], parent: document.body})
-```
-
+The package keeps upstream's `parser` export and adds CodeMirror 6 support.
 `rescript()` gives highlighting, indentation, folding and completion. Completion offers:
 
 - keywords, global functions such as `ignore`, the standard library's module names, and constructors such as `Some` and `Ok`.
@@ -45,11 +31,51 @@ The fork also changes the grammar so that it parses all of the ReScript track's 
 - Value signatures such as `let keep: array<int> => array<int>` can appear at the top level. Exercism's editor uses one language for both `.res` and `.resi` files.
 - In `list{first, ...rest}`, `rest` is a binding.
 
-To parse a single expression instead of a full program, set the `top` option to `"SingleExpression"`.
+### Install and use
 
-## Building and testing
+To install it, run:
+
+```bash
+npm install @exercism/codemirror-lang-rescript
+```
+
+Then add `rescript()` to the editor's extensions:
+
+```js
+import {rescript} from "@exercism/codemirror-lang-rescript"
+
+new EditorView({extensions: [basicSetup, rescript()], parent: document.body})
+```
+
+### Building and testing
 
 Run `npm install`, which also builds the package into `dist/`. Run `npm run build` to rebuild it and `npm test` to run the tests.
+`.github/workflows/test.yml` runs `npm test`.
+To run upstream's grammar audit, described below, first run `npm install --no-save @rescript/runtime@12`.
+
+### Releasing
+
+To release from the `exercism` branch, set `version` in `package.json` and push a tag of the same version:
+
+```bash
+npm version patch # or minor / major
+git push origin HEAD --follow-tags
+```
+
+`npm version` updates the package and lockfile, commits the change, and creates the version tag. The tag starts `.github/workflows/publish.yml`. The workflow checks that the tag matches `package.json`, builds and tests the package, and publishes it to npm as `@exercism/codemirror-lang-rescript`, using the `exercism` organisation's `NPM_TOKEN` secret.
+
+### Contributing
+
+Contributions to this fork follow the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+
+---
+
+This is a ReScript grammar for the
+[lezer](https://lezer.codemirror.net/) parser system.
+
+The `top` option can be set to `"SingleExpression"` to parse an expression instead of a
+full program.
 
 ## Grammar Audit
 
@@ -69,7 +95,6 @@ cd ../..
 ### Quick run
 
 ```bash
-npm install --no-save @rescript/runtime@12
 npm run build
 npm run audit:grammar
 ```
@@ -85,8 +110,8 @@ checkout. It also compares fresh and incremental trees across 1,000 reproducible
 It fails on compiler-valid parse errors, incremental mismatches, or crashes.
 Compiler-rejected fixtures remain visible in the full differential audit.
 
-Upstream's GitHub Actions run this corpus check on pushes and pull requests.
-On the `exercism` branch, `.github/workflows/test.yml` runs only `npm test`.
+GitHub Actions runs `npm test` and this corpus check on pushes and pull requests,
+and saves the JSON audit report as the `grammar-audit` artifact.
 
 ### Strict agreement
 
@@ -119,13 +144,29 @@ against another compiler checkout.
 
 ## Publishing
 
-To release from the `exercism` branch, set `version` in `package.json` and push a tag of the same version:
+Version tags (`v0.9.1`, for example) trigger `.github/workflows/publish.yml`.
+The workflow runs the full test suite and corpus check, verifies that the tag
+matches `package.json`, then builds and publishes to npm. Only stable versions
+are supported.
+
+Before the first automated release, push the workflow and configure a
+[Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) in the npm settings
+for `@tsnobip/rescript-lezer`:
+
+- GitHub user: `tsnobip`
+- Repository: `rescript-lezer`
+- Workflow filename: `publish.yml`
+- Allow direct publishing with `npm publish`
+
+Publishing uses OIDC, so no npm token secret is needed.
+To release from a clean checkout of the release branch:
 
 ```bash
 npm version patch # or minor / major
 git push origin HEAD --follow-tags
 ```
 
-`npm version` updates the package and lockfile, commits the change, and creates the version tag. The tag starts `.github/workflows/publish.yml`. The workflow checks that the tag matches `package.json`, builds and tests the package, and publishes it to npm as `@exercism/codemirror-lang-rescript`, using the `exercism` organisation's `NPM_TOKEN` secret.
+`npm version` updates the package and lockfile, commits the change, and creates
+the version tag. Failed workflow runs can be rerun from GitHub Actions.
 
 The code is licensed under an MIT license.
