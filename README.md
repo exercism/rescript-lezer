@@ -33,14 +33,13 @@ npm run build
 npm run builtins -- node_modules/@rescript/runtime/lib/ocaml
 ```
 
-The fork also changes the grammar so that it reads all of Exercism's ReScript solutions:
+The fork also changes the grammar so that it parses all of the ReScript track's example solutions:
 
 - `%` between two expressions is the remainder operator, as in ReScript 12.
 - Value signatures such as `let keep: array<int> => array<int>` can appear at the top level. Exercism's editor uses one language for both `.res` and `.resi` files.
 - In `list{first, ...rest}`, `rest` is a binding.
 
-The `top` option can be set to `"SingleExpression"` to parse an expression instead of a
-full program.
+To parse a single expression instead of a full program, set the `top` option to `"SingleExpression"`.
 
 ## Grammar Audit
 
