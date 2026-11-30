@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-rescript",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "ReScript language support for CodeMirror, with a Lezer grammar and autocompletion",
   "main": "dist/index.cjs",
   "type": "module",

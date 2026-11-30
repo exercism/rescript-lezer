@@ -1,6 +1,7 @@
 import {syntaxTree} from "@codemirror/language"
-import {completeFromList, snippetCompletion} from "@codemirror/autocomplete"
+import {snippetCompletion} from "@codemirror/autocomplete"
 import {moduleValues} from "./builtins.js"
+import {completeWords} from "./complete-words.js"
 
 // A ReScript name, such as `total`, `isLeap'` or `Circle`.
 const Identifier = /^[A-Za-z_][\w']*$/
@@ -102,7 +103,7 @@ const builtinOptions = [
   ...snippets
 ]
 const typeOptions = builtinTypes.map(label => ({label, type: "type"}))
-const completeBuiltins = completeFromList(builtinOptions)
+const completeBuiltins = completeWords(builtinOptions)
 
 /// Completes keywords, global functions such as `ignore`, the standard
 /// library's module names, and snippets. In a type, it offers the built-in types.
